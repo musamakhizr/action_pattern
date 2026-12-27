@@ -1,8 +1,9 @@
 <?php
+
 namespace App\Actions;
 
-use App\Models\User;
 use App\Models\Profile;
+use App\Models\User;
 
 class CreateProfileAction
 {

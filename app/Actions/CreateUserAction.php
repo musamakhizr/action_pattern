@@ -1,9 +1,9 @@
 <?php
+
 namespace App\Actions;
 
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use App\Actions\CreateProfileAction;
 
 class CreateUserAction
 {
@@ -16,7 +16,7 @@ class CreateUserAction
                 'password' => bcrypt($data['password']),
             ]);
 
-            $profileAction = new CreateProfileAction();
+            $profileAction = new CreateProfileAction;
             $profile = $profileAction->handle($user, $data['profile_data']);
 
             return [

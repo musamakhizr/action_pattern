@@ -2,29 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
-use Illuminate\Http\Request;
 use App\Actions\CreateUserAction;
 use App\Actions\UpdateUserProfile;
 use App\Http\Requests\CreateUserRequest;
+use App\Http\Requests\UpdateUserRequest;
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
 
 class UserController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Create a user together with a profile.
      */
-    public function index()
+    public function store(CreateUserRequest $request, CreateUserAction $createUser): JsonResponse
     {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(CreateUserRequest $request)
-    {
-        $createUserAction = new CreateUserAction();
-        $result = $createUserAction->handle($request->validated());
+        $result = $createUser->handle($request->validated());
 
         return response()->json([
             'user' => $result['user'],
@@ -34,34 +26,13 @@ class UserController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Update the signed-in user's own account and profile.
      */
-    public function show(User $user)
+    public function update(UpdateUserRequest $request, User $user, UpdateUserProfile $updateUserProfile): JsonResponse
     {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, User $user, UpdateUserProfile $updateUserProfile)
-    {
-        $data = $request->validate([
-            'name' => 'required',
-            'email' => 'required|email|unique:users,email,' . $user->id,
-            'bio' => 'nullable',
+        return response()->json([
+            'user' => $updateUserProfile->handle($user, $request->validated()),
+            'message' => 'Profile updated successfully',
         ]);
-
-        $updatedUser = $updateUserProfile->handle($user, $data);
-
-        return response()->json(['user' => $updatedUser, 'message' => 'Profile updated successfully']);
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(User $user)
-    {
-        //
     }
 }
